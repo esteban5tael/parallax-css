@@ -1,0 +1,98 @@
+<!-- Archivo: 02.html -->
+<!-- Descripción: Parallax avanzado con capas usando CSS 3D y perspectiva. Incluye fondo y contenido desplazable. -->
+<!DOCTYPE html> <!-- Define el tipo de documento HTML -->
+<html lang="es"> <!-- Idioma español -->
+<head> <!-- Encabezado del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive -->
+    <title>Parallax Avanzado CSS</title> <!-- Título de la pestaña -->
+    <style> /* Estilos CSS */
+        /* Reset de márgenes y paddings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .parallax-container { /* Contenedor principal parallax */
+            height: 500vh; /* 5 veces la altura de la ventana */
+            perspective: 1px; /* Perspectiva para efecto 3D */
+            transform-style: preserve-3d; /* Mantiene el 3D de los hijos */
+            overflow-x: hidden; /* Oculta scroll horizontal */
+            overflow-y: auto; /* Permite scroll vertical */
+        }
+
+        .parallax-layer { /* Capas parallax */
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .parallax-back { /* Capa de fondo, se mueve más lento */
+            transform: translateZ(-1px) scale(2);
+        }
+
+        .parallax-base { /* Capa base, se mueve normal */
+            transform: translateZ(0);
+        }
+
+        .background { /* Imagen de fondo */
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        .content { /* Contenido principal */
+            background: white;
+            padding: 2rem;
+            margin-top: 100vh; /* Aparece después del fondo */
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Secciones adicionales */
+        .section { /* Secciones de contenido */
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .section:nth-child(even) { /* Fondo alterno */
+            background: #f0f0f0;
+        }
+    </style> /* Fin de estilos */
+</head>
+<body> <!-- Cuerpo del documento -->
+    <div class="parallax-container"> <!-- Contenedor principal -->
+        <div class="parallax-layer parallax-back"> <!-- Capa de fondo -->
+            <div class="background"></div> <!-- Imagen de fondo -->
+        </div>
+        
+        <div class="parallax-layer parallax-base"> <!-- Capa base -->
+            <div class="content"> <!-- Contenido principal -->
+                <h1>Contenido Principal</h1> <!-- Título -->
+                <p>Este contenido se desplaza normalmente sobre el fondo parallax.</p> <!-- Texto -->
+            </div>
+            
+            <div class="section"> <!-- Sección 1 -->
+                <h2>Sección 1</h2> <!-- Título -->
+                <p>Contenido de la primera sección.</p> <!-- Texto -->
+            </div>
+            
+            <div class="section"> <!-- Sección 2 -->
+                <h2>Sección 2</h2> <!-- Título -->
+                <p>Contenido de la segunda sección.</p> <!-- Texto -->
+            </div>
+            
+            <div class="section"> <!-- Sección 3 -->
+                <h2>Sección 3</h2> <!-- Título -->
+                <p>Contenido de la tercera sección.</p> <!-- Texto -->
+            </div>
+        </div>
+    </div>
+</body> <!-- Fin del cuerpo -->
+</html> <!-- Fin del documento -->

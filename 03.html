@@ -1,0 +1,82 @@
+<!-- Archivo: 03.html -->
+<!-- Descripción: Parallax múltiple con varias capas de imágenes y texto superpuesto. Efecto visual avanzado usando CSS 3D. -->
+<!DOCTYPE html> <!-- Define el tipo de documento HTML -->
+<html lang="es"> <!-- Idioma español -->
+<head> <!-- Encabezado del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive -->
+    <title>Parallax Múltiple</title> <!-- Título de la pestaña -->
+    <style> /* Estilos CSS */
+        /* Reset de márgenes y paddings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .parallax-wrapper { /* Contenedor principal parallax */
+            height: 100vh;
+            overflow-x: hidden; /* Oculta scroll horizontal */
+            overflow-y: auto; /* Permite scroll vertical */
+            perspective: 10px; /* Perspectiva para efecto 3D */
+        }
+
+        .header { /* Encabezado con capas */
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            transform-style: preserve-3d; /* Mantiene el 3D de los hijos */
+            z-index: -1;
+        }
+
+        .background,
+        .foreground { /* Imágenes de fondo y frente */
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .background { /* Imagen de fondo, se mueve más lento */
+            transform: translateZ(-10px) scale(2);
+        }
+
+        .foreground { /* Imagen de frente, se mueve más rápido */
+            transform: translateZ(-5px) scale(1.5);
+        }
+
+        .title { /* Título principal */
+            font-size: 7rem;
+            color: white;
+            text-shadow: 0 0 5px black;
+        }
+
+        section { /* Sección de contenido */
+            font-size: 2rem;
+            padding: 2rem;
+            background: #333;
+            color: white;
+        }
+    </style> /* Fin de estilos */
+</head>
+<body> <!-- Cuerpo del documento -->
+    <div class="parallax-wrapper"> <!-- Contenedor principal -->
+        <header class="header"> <!-- Encabezado con capas -->
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b" 
+                 alt="Montañas fondo" class="background"> <!-- Imagen de fondo -->
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" 
+                 alt="Montañas frente" class="foreground"> <!-- Imagen de frente -->
+            <h1 class="title">PARALLAX</h1> <!-- Título principal -->
+        </header>
+        
+        <section> <!-- Sección de contenido -->
+            <h2>Bienvenido</h2> <!-- Título -->
+            <p>Este es un efecto parallax con múltiples capas a diferentes velocidades.</p> <!-- Explicación -->
+            <p>Desplázate hacia abajo para ver el efecto en acción.</p> <!-- Instrucción -->
+        </section>
+    </div>
+</body> <!-- Fin del cuerpo -->
+</html> <!-- Fin del documento -->

@@ -1,0 +1,105 @@
+<!-- Archivo: 01.html -->
+<!-- Descripción: Ejemplo de efecto Parallax usando solo CSS. Incluye tres secciones con imágenes de fondo y contenido intermedio. -->
+<!DOCTYPE html> <!-- Define el tipo de documento HTML -->
+<html lang="es"> <!-- Idioma español -->
+<head> <!-- Encabezado del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive -->
+    <title>Efecto Parallax CSS</title> <!-- Título de la pestaña -->
+    <style> /* Estilos CSS */
+        /* Reset de márgenes y paddings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { /* Fuente y altura de línea */
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .parallax-section { /* Sección con efecto parallax */
+            height: 100vh; /* Ocupa toda la ventana */
+            background-attachment: fixed; /* Fondo fijo */
+            background-position: center; /* Centrado */
+            background-repeat: no-repeat; /* Sin repetición */
+            background-size: cover; /* Cubrir todo */
+            display: flex; /* Centrado vertical y horizontal */
+            align-items: center;
+            justify-content: center;
+            color: white; /* Texto blanco */
+            text-align: center;
+        }
+
+        .content-section { /* Sección de contenido normal */
+            padding: 100px 20px;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        /* Secciones parallax con diferentes imágenes */
+        .parallax-1 { /* Primera imagen de fondo */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                             url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+        }
+
+        .parallax-2 { /* Segunda imagen de fondo */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                             url('https://images.unsplash.com/photo-1518837695005-2083093ee35b');
+        }
+
+        .parallax-3 { /* Tercera imagen de fondo */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                             url('https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07');
+        }
+
+        .parallax-content { /* Fondo oscuro para el texto */
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        h1 { /* Título principal */
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        p { /* Párrafos */
+            font-size: 1.2rem;
+        }
+    </style> <!-- Fin de estilos -->
+</head>
+<body> <!-- Cuerpo del documento -->
+    <section class="parallax-section parallax-1"> <!-- Primera sección parallax -->
+        <div class="parallax-content"> <!-- Contenido centrado -->
+            <h1>Bienvenido al Parallax</h1> <!-- Título -->
+            <p>Desplázate para ver el efecto</p> <!-- Subtítulo -->
+        </div>
+    </section>
+
+    <section class="content-section"> <!-- Sección de contenido intermedio -->
+        <h2>Contenido Intermedio</h2> <!-- Título -->
+        <p>Este es un contenido normal entre secciones parallax.</p> <!-- Texto -->
+    </section>
+
+    <section class="parallax-section parallax-2"> <!-- Segunda sección parallax -->
+        <div class="parallax-content"> <!-- Contenido centrado -->
+            <h1>Segunda Sección</h1> <!-- Título -->
+            <p>Continúa desplazándote</p> <!-- Subtítulo -->
+        </div>
+    </section>
+
+    <section class="content-section"> <!-- Sección de contenido adicional -->
+        <h2>Más Contenido</h2> <!-- Título -->
+        <p>Otra sección de contenido regular.</p> <!-- Texto -->
+    </section>
+
+    <section class="parallax-section parallax-3"> <!-- Tercera sección parallax -->
+        <div class="parallax-content"> <!-- Contenido centrado -->
+            <h1>Tercera Sección</h1> <!-- Título -->
+            <p>Último efecto parallax</p> <!-- Subtítulo -->
+        </div>
+    </section>
+</body> <!-- Fin del cuerpo -->
+</html> <!-- Fin del documento -->
